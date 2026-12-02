@@ -18,7 +18,7 @@ Today you install Ansible, set up an inventory of servers, and run your first ad
 
 ## Challenge Tasks
 
-## Task 1: Understand Ansible
+# Task 1: Understand Ansible
 Research and write short notes on:
 
 1. What is configuration management? Why do we need it?
