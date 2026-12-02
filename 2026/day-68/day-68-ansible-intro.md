@@ -18,25 +18,25 @@ Today you install Ansible, set up an inventory of servers, and run your first ad
 
 ## Challenge Tasks
 
-# Task 1: Understand Ansible
+## Task 1: Understand Ansible
 Research and write short notes on:
 
-1. What is configuration management? Why do we need it?
+### 1. What is configuration management? Why do we need it?
   - Configuration management helps automate the setup and maintenance of servers For example configuring 1,000 servers manually would take a lot of time and could lead to inconsistent settings
   - With configuration management tools like Ansible we can define the required server configuration and apply it across multiple machines automatically
     
-2. How is Ansible different from Chef, Puppet, and Salt?
+### 2. How is Ansible different from Chef, Puppet, and Salt?
   - Ansible is agentless by default and generally uses SSH to communicate with Linux managed nodes. Its playbooks are written in YAML, which makes automation instructions relatively easy to read
   - The main advantage of Ansible is that it can manage Linux servers without installing a continuously running Ansible agent on every managed machine
   - Chef commonly uses a client server architecture with Chef Infra Client
   - Puppet commonly uses an agent based architecture in which agents communicate with a Puppet Server
   - Salt supports both agent based and agentless execution
 
-3. What does "agentless" mean? How does Ansible connect to managed nodes?
+### 3. What does "agentless" mean? How does Ansible connect to managed nodes?
   - Agentless means that Ansible does not require a continuously running Ansible agent on managed nodes
   - Ansible normally connects to Linux servers using SSH transfers and executes the required module code and collects the execution results
 
-4. Draw or describe the Ansible architecture:
+### 4. Draw or describe the Ansible architecture:
 
 <img width="1536" height="573" alt="Ansible Architecture_ Control to Managed Nodes" src="https://github.com/user-attachments/assets/d7a148ed-d971-4bd4-a055-8d7cee9f1d08" />
 
@@ -49,7 +49,7 @@ Research and write short notes on:
 
 ---
 
-### Task 2: Set Up Your Lab Environment
+## Task 2: Set Up Your Lab Environment
 You need 2-3 EC2 instances to practice on. Choose one approach:
 
 **Option A: Use Terraform (recommended -- you just learned this)**
@@ -83,7 +83,7 @@ ssh -i ~/your-key.pem ec2-user@<public-ip-3>
 
 ---
 
-### Task 3: Install Ansible
+## Task 3: Install Ansible
 Install Ansible on your **control node** (your laptop or one dedicated EC2 instance):
 
 ```bash
@@ -114,7 +114,7 @@ Confirm the output shows the Ansible version, config file path, and Python versi
 
 ---
 
-### Task 4: Create Your Inventory File
+## Task 4: Create Your Inventory File
 The inventory tells Ansible which servers to manage. Create a project directory and your first inventory:
 
 ```bash
@@ -155,7 +155,7 @@ You should see green `SUCCESS` with `"ping": "pong"` for each host.
 
 ---
 
-### Task 5: Run Ad-Hoc Commands
+## Task 5: Run Ad-Hoc Commands
 Ad-hoc commands let you run quick one-off tasks without writing a playbook.
 
 1. **Check uptime on all servers:**
@@ -210,7 +210,7 @@ ansible all -i inventory.ini -m command -a "cat /tmp/hello.txt"
 
 ---
 
-### Task 6: Explore Inventory Groups and Patterns
+## Task 6: Explore Inventory Groups and Patterns
 1. **Create a group of groups** -- add this to your `inventory.ini`:
 ```ini
 [application:children]
@@ -263,5 +263,4 @@ ansible all -m ping
 
 ---
 
-## Learn in Public
-Share on LinkedIn: "Started the Ansible journey today -- set up a control node, created an inventory with three EC2 instances, and ran ad-hoc commands to manage all servers from one terminal. No agents installed anywhere. Ansible just works over SSH."
+
