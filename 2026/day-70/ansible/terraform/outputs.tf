@@ -10,3 +10,11 @@ output "instance_details" {
                         }
                 }
         }
+
+output "Control_node_public_ip" {
+  description = "Public IP of the control node -SSH here to run ansible" 
+        value = one([for name,inst in aws_instance.my_instance : inst.public_ip if can (regex("control",name))])
+        }
+
+
+
