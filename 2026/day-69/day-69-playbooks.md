@@ -75,20 +75,47 @@ Open your playbook and annotate each part in your notes:
         key: value                     # Module arguments
 ```
 
+```
+---
+- name: Install and start Nginx on web servers      # PLAY -- targets a group of hosts
+  hosts: web                                        # Which inventory group to run on
+  become: true                                      # Execute tasks as root user
+
+  tasks:                                            # task name
+    - name: Install Nginx                           # TASK -- one unit of work
+      apt:                                          # Uses the APT package manager to manage Ubuntu packages
+        name: nginx                                 # Package name
+        state: present                              # Desired state 
+
+    - name: Start and enable Nginx                     # task name 
+      service:                                        # service module
+        name: nginx                                   # Specifies the service to manage
+        state: started                                # Ensures the Nginx service is running
+        enabled: true                                 # Start on boot 
+
+    - name: Create a custom index page                # task name         
+      copy:                                           # Uses the copy module to place content on the managed server
+        content: "<h1>Deployed by Ansible - TerraWeek Server</h1>"         # File Content
+        dest: /var/www/html/index.html                # destination file served by Nginx
+```
+
 Answer:
-1. What is the difference between a play and a task?
+### 1. What is the difference between a play and a task?
+
+
   `play` - defines which hosts Ansible should target and what configuration or operations should be performed on those hosts
+
   `task` - This contains the individual operations that Ansible must perform
 
-3. Can you have multiple plays in one playbook?
+### 2. Can you have multiple plays in one playbook?
   - `Yes`
 
-4. What does `become: true` do at the play level vs the task level?
+### 4. What does `become: true` do at the play level vs the task level?
   `play level` - privilege escalation is enabled for all tasks in that play by default
 
   `task level` - root privilege applies only to that particular task other tasks in the same play run without root privilege unless configured 
   
-6. What happens if a task fails -- do remaining tasks still run?
+### 6. What happens if a task fails -- do remaining tasks still run?
    - task failure stops further task execution on the affected host but other hosts can continue 
 
 ---
@@ -149,6 +176,9 @@ Practice each of these modules by writing a playbook called `essential-modules.y
     var: disk_output.stdout_lines
 ```
 
+<img width="817" height="676" alt="3 1" src="https://github.com/user-attachments/assets/d13f861d-3278-41b9-8368-566a8e3920ea" />
+
+
 
 
 
@@ -162,6 +192,9 @@ Practice each of these modules by writing a playbook called `essential-modules.y
   debug:
     msg: "Total processes: {{ process_count.stdout }}"
 ```
+
+<img width="1260" height="482" alt="3 2" src="https://github.com/user-attachments/assets/97bcdb7d-0305-4847-b3d7-c2f2cbe1c1e0" />
+
 
 
 
@@ -179,7 +212,10 @@ Practice each of these modules by writing a playbook called `essential-modules.y
 Create a `files/` directory with a sample `app.conf` file for the copy task. Run the playbook against all servers.
 
 **Document:** What is the difference between `command` and `shell`? When should you use each?
-
+  `command` - Executes commands directly on the managed server without using a shell it does not support shell features 
+  
+  `shell` - Executes commands through the server's shell It supports shell features
+  
 ---
 
 ## Task 4: Handlers -- Restart Services Only When Needed
@@ -228,9 +264,16 @@ Create `files/nginx.conf` with a basic Nginx config.
 
 Run the playbook:
 - First run: handler triggers because the config file is new
+
+<img width="875" height="415" alt="4 1" src="https://github.com/user-attachments/assets/fb7527ed-0edf-41b8-a748-5d604710257a" />
+
+
 - Second run: handler does NOT trigger because nothing changed
 
-**Verify:** Run it twice and compare the output. Does the handler run both times?
+<img width="881" height="402" alt="4 2" src="https://github.com/user-attachments/assets/98495f9f-d773-4233-a6f7-2c458aceb1c2" />
+
+
+**Verify:** Run it twice and compare the output. Does the handler run both times? -`No`, the handler runs only when the configuration file changes
 
 ---
 
@@ -242,10 +285,16 @@ Before running playbooks on production, always preview changes first.
 ansible-playbook install-nginx.yml --check
 ```
 
+<img width="950" height="577" alt="5 1" src="https://github.com/user-attachments/assets/cba3a336-0636-4ed0-a9dd-77fb5e4c5e73" />
+
+
 2. **Diff mode** -- shows the actual file differences:
 ```bash
 ansible-playbook nginx-config.yml --check --diff
 ```
+
+<img width="866" height="517" alt="5 2" src="https://github.com/user-attachments/assets/8b8b9b45-dbf7-450c-876b-d4d890813eca" />
+
 
 3. **Verbosity** -- increase output detail for debugging:
 ```bash
@@ -254,10 +303,16 @@ ansible-playbook install-nginx.yml -vv      # more verbose
 ansible-playbook install-nginx.yml -vvv     # connection debugging
 ```
 
+<img width="907" height="420" alt="5 3" src="https://github.com/user-attachments/assets/b0e5529c-56ff-4743-b3e9-3ea4d887b882" />
+
+
 4. **Limit to specific hosts:**
 ```bash
 ansible-playbook install-nginx.yml --limit web-server
 ```
+
+<img width="907" height="420" alt="5 3" src="https://github.com/user-attachments/assets/4cb53045-d98c-4f44-ae4e-59f1e6aa10af" />
+
 
 5. **List what would be affected without running:**
 ```bash
@@ -265,8 +320,19 @@ ansible-playbook install-nginx.yml --list-hosts
 ansible-playbook install-nginx.yml --list-tasks
 ```
 
-**Document:** Why is `--check --diff` the most important flag combination for production use?
+<img width="892" height="150" alt="5 5" src="https://github.com/user-attachments/assets/178ed343-6964-40a5-9d37-d0f285ad8456" />
 
+
+<img width="735" height="162" alt="5 6" src="https://github.com/user-attachments/assets/5164cb2b-9f13-46ba-a9b8-c5ddf4f21845" />
+
+
+**Document:**
+  Why is `--check --diff` the most important flag combination for production use?
+    
+  `--check`- runs the playbook in check mode it predicts which tasks would make changes without applying of those changes
+  
+  `--diff`- displays the differences between the current configuration and the configuration Ansible intends to apply 
+  
 ---
 
 ## Task 6: Multiple Plays in One Playbook
@@ -326,12 +392,11 @@ ansible-playbook multi-play.yml
 
 Watch the output -- each play targets a different group, and tasks run only on the relevant hosts.
 
+
+
 **Verify:** Is Nginx only installed on web servers? Is MySQL only on db servers?
 
+<img width="1066" height="206" alt="6" src="https://github.com/user-attachments/assets/b3e4ad6d-dd5b-4349-ac09-3824196d9f86" />
+
+
 ---
-
-
-## Learn in Public
-Share on LinkedIn: "Wrote my first Ansible playbooks today -- installed Nginx, managed services, copied files, and learned handlers. Ran the same playbook twice and it made zero changes the second time. Idempotency is beautiful."
-
-`#90DaysOfDevOps` `#DevOpsKaJosh` `#TrainWithShubham`
