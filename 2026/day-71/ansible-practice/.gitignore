@@ -1,0 +1,11 @@
+.vault_pass
+*.pem
+id_rsa
+id_ed25519
+terra-key-ansible
+*.retry
+*.log
+.env
+.env.*
+*.secret
+roles/geerlingguy.docker/
