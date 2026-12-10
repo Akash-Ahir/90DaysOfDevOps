@@ -41,6 +41,8 @@ ansible-docker-project/
       defaults/main.yml
 ```
 
+
+
 Generate the role skeletons:
 ```bash
 mkdir -p ansible-docker-project/roles
@@ -49,6 +51,9 @@ ansible-galaxy init roles/common
 ansible-galaxy init roles/docker
 ansible-galaxy init roles/nginx
 ```
+
+<img width="377" height="696" alt="1 1" src="https://github.com/user-attachments/assets/3b27f248-6555-4dd6-9ced-9b560c0afb7c" />
+
 
 Set up your `ansible.cfg` and `inventory.ini` using what you built on Day 68.
 
@@ -141,6 +146,9 @@ Write tasks that:
   become_user: deploy
   when: vault_docker_username is defined
 ```
+
+#### [docker/tasks/main.yml](https://github.com/Akash-Ahir/90DaysOfDevOps/blob/master/2026/day-72/ansible-docker-project/roles/docker/tasks/main.yml)<br/>
+
 8. Pull the application image:
 ```yaml
 - name: Pull application image
@@ -213,6 +221,8 @@ Write tasks that:
   command: nginx -t
   changed_when: false
 ```
+#### [nginx/tasks/main.yml](https://github.com/Akash-Ahir/90DaysOfDevOps/blob/master/2026/day-72/ansible-docker-project/roles/nginx/tasks/main.yml)<br/>
+
 6. Start and enable Nginx
 7. Use a handler to reload Nginx when any config changes
 
@@ -331,23 +341,50 @@ ansible-playbook site.yml --check --diff
 # Full deploy
 ansible-playbook site.yml
 ```
+<img width="1390" height="180" alt="6 1" src="https://github.com/user-attachments/assets/6add734e-5429-4978-a1da-6a6eff06f9d5" />
+
 
 Use tags for selective execution:
 ```bash
 # Only set up Docker and containers
 ansible-playbook site.yml --tags docker
+```
 
+<img width="992" height="726" alt="6 2" src="https://github.com/user-attachments/assets/25352c35-65d8-4ceb-8b1c-6f68b4f25e0f" />
+
+
+```
 # Only update Nginx config
 ansible-playbook site.yml --tags nginx
+```
 
+
+<img width="912" height="697" alt="6 3" src="https://github.com/user-attachments/assets/c977a39d-5e85-44c7-aa82-1592e33dfb2e" />
+
+```
 # Skip common setup
 ansible-playbook site.yml --skip-tags common
 ```
 
+<img width="445" height="762" alt="6 4" src="https://github.com/user-attachments/assets/2792240c-68ee-4967-b597-6959bcce2fee" />
+
+
 **Verify:**
 1. Curl the server on port 8080 -- does the Docker container respond directly?
+
+<img width="1462" height="552" alt="6 5" src="https://github.com/user-attachments/assets/0b80ba71-0144-40c1-b744-1094c6fd599f" />
+
+
 2. Curl the server on port 80 -- does Nginx reverse proxy the request to the container?
+
+<img width="1402" height="777" alt="6 6" src="https://github.com/user-attachments/assets/fd052a3e-4fbe-415c-ba27-067e3313a4f9" />
+
+
 3. Check `docker ps` on the server -- is the container running with the correct port mapping?
+
+<img width="1215" height="95" alt="6 7" src="https://github.com/user-attachments/assets/9a0f32f4-726d-4a7c-93b2-396159d0d204" />
+
+
 
 ---
 
@@ -359,17 +396,28 @@ ansible-playbook site.yml --tags docker \
   -e "docker_app_image=httpd docker_app_tag=latest docker_app_name=apache-app"
 ```
 
+<img width="777" height="290" alt="7 1" src="https://github.com/user-attachments/assets/705f408a-1f7f-4c0f-9cdb-c5cf583a1e9b" />
+
+
 The old container should be replaced with the new one. Nginx still proxies traffic -- no config change needed.
+
+<img width="1141" height="115" alt="7 2" src="https://github.com/user-attachments/assets/c1495a12-a861-4e4a-a9e2-ac5a76809127" />
+
 
 Now run the full playbook one more time:
 ```bash
 ansible-playbook site.yml
 ```
 
+
+<img width="1150" height="136" alt="7 3" src="https://github.com/user-attachments/assets/f9299a0d-32b9-4c4e-a940-b87c0719dbd7" />
+
+
+
 The output should show mostly `ok` with zero or minimal `changed`. This proves your entire setup is **idempotent**.
 
 **Reflect and document:**
-1. How many total tasks ran?
+1. How many total tasks ran? - 38
 2. Map each Ansible concept to the day you learned it:
 
 | Day | Concept Used |
