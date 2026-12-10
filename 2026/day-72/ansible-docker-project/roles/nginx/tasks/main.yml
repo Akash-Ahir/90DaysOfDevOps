@@ -1,0 +1,49 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/nginx
+
+- name: Install Nginx
+  apt:
+    name: nginx
+    state: present
+    update_cache: true
+  tags: nginx
+
+- name: Remove default Nginx site
+  file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Reload Nginx
+  tags: nginx
+
+- name: Deploy main Nginx configuration
+  template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/nginx.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart Nginx
+  tags: nginx
+
+- name: Deploy application reverse proxy configuration
+  template:
+    src: app-proxy.conf.j2
+    dest: /etc/nginx/conf.d/devops-app.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Reload Nginx
+  tags: nginx
+
+- name: Validate Nginx configuration
+  command: nginx -t
+  changed_when: false
+  tags: nginx
+
+- name: Start and enable Nginx
+  service:
+    name: nginx
+    state: started
+    enabled: true
+  tags: nginx
