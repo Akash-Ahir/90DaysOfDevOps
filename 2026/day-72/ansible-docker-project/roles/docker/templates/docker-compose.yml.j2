@@ -1,0 +1,7 @@
+services:
+  {{ docker_app_name }}:
+    image: "{{ docker_app_image }}:{{ docker_app_tag }}"
+    container_name: "{{ docker_app_name }}"
+    restart: unless-stopped
+    ports:
+      - "{{ docker_host_port }}:{{ docker_container_port }}"
