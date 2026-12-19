@@ -15,7 +15,7 @@ services:
 
   notes-app:
     build:
-      context: ./notes-app-backend
+      context: ./observability-stack
     image: trainwithshubham/notes-app:latest
     container_name: notes-app
     ports:
