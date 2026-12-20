@@ -16,7 +16,6 @@ services:
   notes-app:
     build:
       context: ./notes-app
-    image: trainwithshubham/notes-app:latest
     container_name: notes-app
     ports:
       - "8000:8000"
