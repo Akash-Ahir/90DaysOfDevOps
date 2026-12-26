@@ -5,15 +5,6 @@ Four days of building -- Prometheus, Node Exporter, cAdvisor, Grafana, Loki, Pro
 
 You will clone the observability-for-devops reference repo, spin up the complete 8-service stack in one command, validate every data flow end to end, build a unified dashboard, and document the entire setup as if you were handing it off to a teammate.
 
----
-
-## Expected Output
-- The full observability stack running from the reference repository
-- All Prometheus targets UP and healthy
-- Grafana showing metrics dashboards and log panels from a single interface
-- Traces flowing through the OTEL Collector
-- A unified "Production Overview" dashboard in Grafana
-- A markdown file: `day-77-observability-project.md`
 
 ---
 
@@ -438,16 +429,6 @@ docker compose down -v
 
 The `-v` flag removes named volumes (Prometheus data, Grafana data, Loki data). Only use this if you are done exploring.
 
----
-
-## Hints
-- If a service fails to start, check logs: `docker compose logs <service-name>`
-- The reference repo uses a shared `monitoring` network -- all services can communicate by container name
-- `restart: unless-stopped` ensures containers come back after a Docker daemon restart
-- Grafana dashboard JSON can be exported (Share > Export) and saved as code for dashboard-as-code workflows
-- If Grafana shows "No data" for Loki panels, make sure you generated traffic first (`curl` the notes app) and check the time range
-- The notes-app is a Django REST API -- browse `http://localhost:8000/api/` for the API endpoints
-- Reference repo: https://github.com/LondheShubham153/observability-for-devops
 
 ---
 
@@ -488,17 +469,3 @@ The `-v` flag removes named volumes (Prometheus data, Grafana data, Loki data). 
 
 
 ---
-
-## Submission
-1. Add `day-77-observability-project.md` to `2026/day-77/`
-2. Commit and push to your fork
-
----
-
-## Learn in Public
-Share on LinkedIn: "Completed the observability block -- 5 days from zero to a full production-style monitoring stack. Prometheus for metrics, Grafana for visualization, Loki and Promtail for logs, OpenTelemetry Collector for traces, Node Exporter and cAdvisor for infrastructure monitoring, plus alerting rules that fire when things go wrong. All running in Docker Compose, all wired into a single unified dashboard. This is what production observability looks like."
-
-`#90DaysOfDevOps` `#DevOpsKaJosh` `#TrainWithShubham`
-
-Happy Learning!
-**TrainWithShubham**
